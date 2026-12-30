@@ -92,7 +92,7 @@
     }
 
     .button {
-        @apply inline-flex min-h-9 items-center justify-center rounded-md px-3.5 py-2 text-sm font-medium transition-colors;
+        @apply inline-flex min-h-9 items-center justify-center gap-2 rounded-md px-3 py-2 text-sm font-medium transition-colors sm:px-3.5;
     }
 
     .button-primary {
@@ -103,12 +103,72 @@
         @apply border-border bg-background hover:bg-accent hover:text-accent-foreground border;
     }
 
-    .theme-select {
-        @apply border-border bg-background text-foreground min-h-9 cursor-pointer rounded-md border px-2 text-sm;
+    .icon {
+        @apply size-4 shrink-0;
+    }
+
+    .icon-button {
+        @apply border-border bg-background hover:bg-accent flex size-9 cursor-pointer list-none items-center justify-center rounded-md border;
+    }
+
+    .icon-button::-webkit-details-marker {
+        display: none;
+    }
+
+    .theme-menu {
+        @apply relative;
+    }
+
+    .theme-options {
+        @apply border-border bg-card absolute top-full right-0 z-10 mt-2 w-36 space-y-0.5 rounded-lg border p-1 shadow-md;
+    }
+
+    .theme-options button {
+        @apply hover:bg-accent flex w-full cursor-pointer items-center gap-2 rounded-md px-2 py-2 text-left text-sm;
+    }
+
+    .theme-options button span {
+        @apply flex-1;
+    }
+
+    .theme-options button[aria-pressed='true'] {
+        @apply bg-accent;
+    }
+
+    .theme-options button[aria-pressed='false'] .theme-check {
+        @apply invisible;
+    }
+
+    .theme-icon {
+        display: none;
+    }
+
+    html:not([data-theme]) .theme-system,
+    html[data-theme='system'] .theme-system,
+    html[data-theme='light'] .theme-light,
+    html[data-theme='dark'] .theme-dark {
+        display: block;
     }
 
     .skill {
-        @apply border-border bg-secondary text-secondary-foreground rounded-md border px-2.5 py-1 text-sm font-medium;
+        @apply border-border bg-background text-foreground inline-flex rounded-md border px-2 py-0.5 text-xs font-medium;
+    }
+
+    .skill-core {
+        @apply bg-primary text-primary-foreground border-transparent px-3 py-1 text-sm;
+    }
+
+    .skill-group {
+        @apply border-border bg-card rounded-lg border p-4;
+    }
+
+    .skill-group dt {
+        @apply flex items-center gap-2 text-sm font-semibold;
+    }
+
+    .skill-group dd,
+    .project-stack {
+        @apply mt-3 flex flex-wrap gap-1.5;
     }
 
     .experience {
@@ -129,7 +189,7 @@
     }
 
     .dates {
-        @apply text-muted-foreground shrink-0 text-sm tabular-nums;
+        @apply bg-secondary text-secondary-foreground shrink-0 rounded-md px-2 py-1 text-xs font-medium tabular-nums;
     }
 
     .experience-details {
@@ -144,8 +204,28 @@
         @apply text-muted-foreground text-sm leading-relaxed;
     }
 
-    .project > .project-stack {
-        @apply text-muted-foreground text-xs font-medium;
+    .project-title {
+        @apply flex items-center gap-3;
+    }
+
+    .project-icon {
+        @apply bg-secondary text-secondary-foreground flex size-9 items-center justify-center rounded-md;
+    }
+
+    .project-icon .icon {
+        @apply size-5;
+    }
+
+    .commercial-projects {
+        @apply mt-3 flex flex-wrap items-center gap-2;
+    }
+
+    .project-link {
+        @apply border-border bg-background hover:bg-accent inline-flex items-center gap-1.5 rounded-md border px-2 py-1 text-xs font-medium;
+    }
+
+    .project-link .icon {
+        @apply size-3;
     }
 
     .skip-link {

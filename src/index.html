@@ -86,6 +86,8 @@
                 (theme !== 'light' &&
                     window.matchMedia('(prefers-color-scheme: dark)').matches);
             document.documentElement.classList.toggle('dark', isDark);
+            document.documentElement.dataset.theme =
+                theme === 'light' || theme === 'dark' ? theme : 'system';
             document.querySelector('meta[name="theme-color"]').content = isDark
                 ? '#171717'
                 : '#ffffff';
@@ -112,22 +114,106 @@
                             >Projects</a
                         >
                     </nav>
-                    <label class="sr-only" for="theme">Colour theme</label>
-                    <select
-                        id="theme"
-                        class="theme-select"
-                        aria-label="Colour theme"
-                    >
-                        <option value="system">System</option>
-                        <option value="light">Light</option>
-                        <option value="dark">Dark</option>
-                    </select>
+                    <details id="theme-menu" class="theme-menu">
+                        <summary
+                            class="icon-button"
+                            aria-label="Colour theme: System"
+                            title="Colour theme"
+                        >
+                            <svg
+                                class="icon theme-icon theme-system"
+                                aria-hidden="true"
+                                focusable="false"
+                            >
+                                <use href="/icons.svg#monitor"></use>
+                            </svg>
+                            <svg
+                                class="icon theme-icon theme-light"
+                                aria-hidden="true"
+                                focusable="false"
+                            >
+                                <use href="/icons.svg#sun"></use>
+                            </svg>
+                            <svg
+                                class="icon theme-icon theme-dark"
+                                aria-hidden="true"
+                                focusable="false"
+                            >
+                                <use href="/icons.svg#moon"></use>
+                            </svg>
+                        </summary>
+                        <div
+                            class="theme-options"
+                            aria-label="Colour theme options"
+                        >
+                            <button
+                                type="button"
+                                data-theme-option="system"
+                                aria-pressed="true"
+                            >
+                                <svg
+                                    class="icon"
+                                    aria-hidden="true"
+                                    focusable="false"
+                                >
+                                    <use href="/icons.svg#monitor"></use></svg
+                                ><span>System</span
+                                ><svg
+                                    class="icon theme-check"
+                                    aria-hidden="true"
+                                    focusable="false"
+                                >
+                                    <use href="/icons.svg#check"></use>
+                                </svg>
+                            </button>
+                            <button
+                                type="button"
+                                data-theme-option="light"
+                                aria-pressed="false"
+                            >
+                                <svg
+                                    class="icon"
+                                    aria-hidden="true"
+                                    focusable="false"
+                                >
+                                    <use href="/icons.svg#sun"></use></svg
+                                ><span>Light</span
+                                ><svg
+                                    class="icon theme-check"
+                                    aria-hidden="true"
+                                    focusable="false"
+                                >
+                                    <use href="/icons.svg#check"></use>
+                                </svg>
+                            </button>
+                            <button
+                                type="button"
+                                data-theme-option="dark"
+                                aria-pressed="false"
+                            >
+                                <svg
+                                    class="icon"
+                                    aria-hidden="true"
+                                    focusable="false"
+                                >
+                                    <use href="/icons.svg#moon"></use></svg
+                                ><span>Dark</span
+                                ><svg
+                                    class="icon theme-check"
+                                    aria-hidden="true"
+                                    focusable="false"
+                                >
+                                    <use href="/icons.svg#check"></use>
+                                </svg>
+                            </button>
+                        </div>
+                    </details>
                 </div>
             </div>
         </header>
 
         <main id="main" class="page-width">
-            <section class="py-12 sm:py-16" aria-labelledby="profile-heading">
+            <section class="py-10 sm:py-12" aria-labelledby="profile-heading">
                 <div class="flex items-start justify-between gap-5 sm:gap-10">
                     <div class="min-w-0">
                         <h1
@@ -141,7 +227,16 @@
                         >
                             Senior Full Stack Developer
                         </p>
-                        <p class="text-muted-foreground mt-2 text-sm">
+                        <p
+                            class="text-muted-foreground mt-2 flex items-center gap-1.5 text-sm"
+                        >
+                            <svg
+                                class="icon"
+                                aria-hidden="true"
+                                focusable="false"
+                            >
+                                <use href="/icons.svg#map-pin"></use>
+                            </svg>
                             London, UK
                         </p>
                     </div>
@@ -153,9 +248,7 @@
                         class="border-border size-20 shrink-0 rounded-full border object-cover sm:size-28"
                     />
                 </div>
-                <div
-                    class="text-muted-foreground mt-7 max-w-2xl space-y-3 leading-relaxed"
-                >
+                <div class="mt-6 max-w-2xl space-y-3 leading-relaxed">
                     <p>
                         I am a senior full stack developer with over 20 years of
                         experience developing commercial web applications and
@@ -176,17 +269,26 @@
                     <a
                         class="button button-primary"
                         href="mailto:chris@chrispoulter.com"
-                        >Contact me</a
+                        ><svg class="icon" aria-hidden="true" focusable="false">
+                            <use href="/icons.svg#mail"></use>
+                        </svg>
+                        Contact me</a
                     >
                     <a
                         class="button button-outline"
                         href="https://www.linkedin.com/in/chrispoulter"
-                        >LinkedIn</a
+                        ><svg class="icon" aria-hidden="true" focusable="false">
+                            <use href="/icons.svg#linkedin"></use>
+                        </svg>
+                        LinkedIn</a
                     >
                     <a
                         class="button button-outline"
                         href="https://github.com/chrispoulter"
-                        >GitHub</a
+                        ><svg class="icon" aria-hidden="true" focusable="false">
+                            <use href="/icons.svg#github"></use>
+                        </svg>
+                        GitHub</a
                     >
                 </div>
             </section>
@@ -203,43 +305,108 @@
                     class="mb-5 flex flex-wrap gap-2"
                     aria-label="Core expertise"
                 >
-                    <span class="skill">C#</span>
-                    <span class="skill">.NET</span>
-                    <span class="skill">SQL</span>
-                    <span class="skill">React</span>
-                    <span class="skill">TypeScript</span>
+                    <span class="skill skill-core">C#</span>
+                    <span class="skill skill-core">.NET</span>
+                    <span class="skill skill-core">SQL</span>
+                    <span class="skill skill-core">React</span>
+                    <span class="skill skill-core">TypeScript</span>
                 </div>
-                <dl class="grid gap-x-8 gap-y-5 sm:grid-cols-2">
-                    <div>
-                        <dt>Back end</dt>
+                <dl class="grid gap-3 sm:grid-cols-2">
+                    <div class="skill-group">
+                        <dt>
+                            <svg
+                                class="icon"
+                                aria-hidden="true"
+                                focusable="false"
+                            >
+                                <use href="/icons.svg#server"></use></svg
+                            >Back end
+                        </dt>
                         <dd>
-                            ASP.NET Core, Minimal APIs, Entity Framework Core,
-                            Node.js, Express
+                            <span class="skill">ASP.NET Core</span
+                            ><span class="skill">Minimal APIs</span
+                            ><span class="skill">Entity Framework Core</span
+                            ><span class="skill">Node.js</span
+                            ><span class="skill">Express</span>
                         </dd>
                     </div>
-                    <div>
-                        <dt>Front end</dt>
+                    <div class="skill-group">
+                        <dt>
+                            <svg
+                                class="icon"
+                                aria-hidden="true"
+                                focusable="false"
+                            >
+                                <use href="/icons.svg#monitor"></use></svg
+                            >Front end
+                        </dt>
                         <dd>
-                            Vite, Next.js (Pages Router), Redux Toolkit,
-                            Tailwind CSS, shadcn/ui, Material UI
+                            <span class="skill">Vite</span
+                            ><span class="skill">Next.js (Pages Router)</span
+                            ><span class="skill">Redux Toolkit</span
+                            ><span class="skill">Tailwind CSS</span
+                            ><span class="skill">shadcn/ui</span
+                            ><span class="skill">Material UI</span>
                         </dd>
                     </div>
-                    <div>
-                        <dt>Data &amp; messaging</dt>
+                    <div class="skill-group">
+                        <dt>
+                            <svg
+                                class="icon"
+                                aria-hidden="true"
+                                focusable="false"
+                            >
+                                <use href="/icons.svg#database"></use></svg
+                            >Data &amp; messaging
+                        </dt>
                         <dd>
-                            SQL Server, PostgreSQL, RabbitMQ, MassTransit,
-                            Elasticsearch, Redis, DynamoDB, SignalR
+                            <span class="skill">SQL Server</span
+                            ><span class="skill">PostgreSQL</span
+                            ><span class="skill">RabbitMQ</span
+                            ><span class="skill">MassTransit</span
+                            ><span class="skill">Elasticsearch</span
+                            ><span class="skill">Redis</span
+                            ><span class="skill">DynamoDB</span
+                            ><span class="skill">SignalR</span>
                         </dd>
                     </div>
-                    <div>
-                        <dt>Cloud &amp; infrastructure</dt>
-                        <dd>Azure, AWS, Docker, serverless, Aspire</dd>
-                    </div>
-                    <div>
-                        <dt>Testing &amp; delivery</dt>
+                    <div class="skill-group">
+                        <dt>
+                            <svg
+                                class="icon"
+                                aria-hidden="true"
+                                focusable="false"
+                            >
+                                <use href="/icons.svg#cloud"></use></svg
+                            >Cloud &amp; infrastructure
+                        </dt>
                         <dd>
-                            xUnit, integration testing, Playwright, Git, CI/CD,
-                            GitHub Actions, TeamCity, Octopus Deploy
+                            <span class="skill">Azure</span
+                            ><span class="skill">AWS</span
+                            ><span class="skill">Docker</span
+                            ><span class="skill">serverless</span
+                            ><span class="skill">Aspire</span>
+                        </dd>
+                    </div>
+                    <div class="skill-group sm:col-span-2">
+                        <dt>
+                            <svg
+                                class="icon"
+                                aria-hidden="true"
+                                focusable="false"
+                            >
+                                <use href="/icons.svg#workflow"></use></svg
+                            >Testing &amp; delivery
+                        </dt>
+                        <dd>
+                            <span class="skill">xUnit</span
+                            ><span class="skill">Integration testing</span
+                            ><span class="skill">Playwright</span
+                            ><span class="skill">Git</span
+                            ><span class="skill">CI/CD</span
+                            ><span class="skill">GitHub Actions</span
+                            ><span class="skill">TeamCity</span
+                            ><span class="skill">Octopus Deploy</span>
                         </dd>
                     </div>
                 </dl>
@@ -308,10 +475,47 @@
                                 technologies.
                             </li>
                         </ul>
-                        <p class="text-muted-foreground mt-3 text-sm">
-                            Projects: Christie's, Global Dairy Trade and Climate
-                            Impact X.
-                        </p>
+                        <div class="commercial-projects">
+                            <span class="text-muted-foreground text-sm"
+                                >Projects:</span
+                            ><a
+                                class="project-link"
+                                href="https://www.christies.com"
+                                >Christie&#x27;s
+                                <svg
+                                    class="icon"
+                                    aria-hidden="true"
+                                    focusable="false"
+                                >
+                                    <use
+                                        href="/icons.svg#arrow-up-right"
+                                    ></use></svg></a
+                            ><a
+                                class="project-link"
+                                href="https://www.globaldairytrade.info"
+                                >Global Dairy Trade
+                                <svg
+                                    class="icon"
+                                    aria-hidden="true"
+                                    focusable="false"
+                                >
+                                    <use
+                                        href="/icons.svg#arrow-up-right"
+                                    ></use></svg></a
+                            ><a
+                                class="project-link"
+                                href="https://www.climateimpactx.com"
+                                >Climate Impact X
+                                <svg
+                                    class="icon"
+                                    aria-hidden="true"
+                                    focusable="false"
+                                >
+                                    <use
+                                        href="/icons.svg#arrow-up-right"
+                                    ></use></svg
+                            ></a>
+                        </div>
                     </article>
                     <article class="experience">
                         <div class="experience-heading">
@@ -352,6 +556,35 @@
                                 optimisation.
                             </li>
                         </ul>
+                        <div class="commercial-projects">
+                            <span class="text-muted-foreground text-sm"
+                                >Projects:</span
+                            ><a
+                                class="project-link"
+                                href="https://www.findmypast.co.uk"
+                                >FindMyPast
+                                <svg
+                                    class="icon"
+                                    aria-hidden="true"
+                                    focusable="false"
+                                >
+                                    <use
+                                        href="/icons.svg#arrow-up-right"
+                                    ></use></svg></a
+                            ><a
+                                class="project-link"
+                                href="https://www.genesreunited.co.uk"
+                                >Genes Reunited
+                                <svg
+                                    class="icon"
+                                    aria-hidden="true"
+                                    focusable="false"
+                                >
+                                    <use
+                                        href="/icons.svg#arrow-up-right"
+                                    ></use></svg
+                            ></a>
+                        </div>
                     </article>
                     <div class="pt-5">
                         <h3
@@ -367,16 +600,35 @@
                                 </div>
                                 <p class="dates">2008 – 2010</p>
                             </div>
-                            <div class="experience-heading">
-                                <div>
-                                    <h4 class="font-medium">
-                                        Interactive Prospect Targeting
-                                    </h4>
-                                    <p class="role">
-                                        Development and Support Team Leader
-                                    </p>
+                            <div>
+                                <div class="experience-heading">
+                                    <div>
+                                        <h4 class="font-medium">
+                                            Interactive Prospect Targeting
+                                        </h4>
+                                        <p class="role">
+                                            Development and Support Team Leader
+                                        </p>
+                                    </div>
+                                    <p class="dates">2004 – 2007</p>
                                 </div>
-                                <p class="dates">2004 – 2007</p>
+                                <div class="commercial-projects">
+                                    <span class="text-muted-foreground text-sm"
+                                        >Projects:</span
+                                    ><a
+                                        class="project-link"
+                                        href="https://www.myoffers.co.uk"
+                                        >MyOffers
+                                        <svg
+                                            class="icon"
+                                            aria-hidden="true"
+                                            focusable="false"
+                                        >
+                                            <use
+                                                href="/icons.svg#arrow-up-right"
+                                            ></use></svg
+                                    ></a>
+                                </div>
                             </div>
                             <div class="experience-heading">
                                 <div>
@@ -400,61 +652,129 @@
                 </h2>
                 <div class="grid gap-3">
                     <article class="project">
-                        <h3>Media Watchlist</h3>
+                        <h3 class="project-title">
+                            <span class="project-icon"
+                                ><svg
+                                    class="icon"
+                                    aria-hidden="true"
+                                    focusable="false"
+                                >
+                                    <use
+                                        href="/icons.svg#clapperboard"
+                                    ></use></svg></span
+                            >Media Watchlist
+                        </h3>
                         <p>
                             A web application for discovering movies and TV
                             shows and maintaining a personal watchlist.
                         </p>
-                        <p class="project-stack">
-                            .NET · React · TypeScript · PostgreSQL · Aspire ·
-                            Docker · Azure Container Apps
-                        </p>
+                        <div class="project-stack">
+                            <span class="skill">.NET</span
+                            ><span class="skill">React</span
+                            ><span class="skill">TypeScript</span
+                            ><span class="skill">PostgreSQL</span
+                            ><span class="skill">Aspire</span
+                            ><span class="skill">Docker</span
+                            ><span class="skill">Azure Container Apps</span>
+                        </div>
                         <div class="flex flex-wrap gap-2">
                             <a
                                 class="button button-outline"
                                 href="https://github.com/chrispoulter/media-watchlist"
                                 aria-label="Media Watchlist source code on GitHub"
-                                >Source code</a
+                                ><svg
+                                    class="icon"
+                                    aria-hidden="true"
+                                    focusable="false"
+                                >
+                                    <use href="/icons.svg#github"></use>
+                                </svg>
+                                Source code</a
                             >
                         </div>
                     </article>
                     <article class="project">
-                        <h3>Football TV Planner</h3>
+                        <h3 class="project-title">
+                            <span class="project-icon"
+                                ><svg
+                                    class="icon"
+                                    aria-hidden="true"
+                                    focusable="false"
+                                >
+                                    <use
+                                        href="/icons.svg#calendar-days"
+                                    ></use></svg></span
+                            >Football TV Planner
+                        </h3>
                         <p>
                             A web application for browsing UK football TV
                             listings, creating personalised schedules and
                             subscribing to calendar feeds.
                         </p>
-                        <p class="project-stack">
-                            .NET · React · TypeScript · PostgreSQL · Aspire ·
-                            Docker · Azure Container Apps
-                        </p>
+                        <div class="project-stack">
+                            <span class="skill">.NET</span
+                            ><span class="skill">React</span
+                            ><span class="skill">TypeScript</span
+                            ><span class="skill">PostgreSQL</span
+                            ><span class="skill">Aspire</span
+                            ><span class="skill">Docker</span
+                            ><span class="skill">Azure Container Apps</span>
+                        </div>
                         <div class="flex flex-wrap gap-2">
                             <a
                                 class="button button-outline"
                                 href="https://github.com/chrispoulter/football-tv-planner"
                                 aria-label="Football TV Planner source code on GitHub"
-                                >Source code</a
+                                ><svg
+                                    class="icon"
+                                    aria-hidden="true"
+                                    focusable="false"
+                                >
+                                    <use href="/icons.svg#github"></use>
+                                </svg>
+                                Source code</a
                             >
                         </div>
                     </article>
                     <article class="project">
-                        <h3>Media Library</h3>
+                        <h3 class="project-title">
+                            <span class="project-icon"
+                                ><svg
+                                    class="icon"
+                                    aria-hidden="true"
+                                    focusable="false"
+                                >
+                                    <use
+                                        href="/icons.svg#folder-open"
+                                    ></use></svg></span
+                            >Media Library
+                        </h3>
                         <p>
                             A cross-platform desktop application for browsing
                             and organising local collections of movies and
                             television shows, with metadata retrieval and
                             caching.
                         </p>
-                        <p class="project-stack">
-                            Electron · React · TypeScript · Vite · Tailwind CSS
-                        </p>
+                        <div class="project-stack">
+                            <span class="skill">Electron</span
+                            ><span class="skill">React</span
+                            ><span class="skill">TypeScript</span
+                            ><span class="skill">Vite</span
+                            ><span class="skill">Tailwind CSS</span>
+                        </div>
                         <div class="flex flex-wrap gap-2">
                             <a
                                 class="button button-outline"
                                 href="https://github.com/chrispoulter/media-library"
                                 aria-label="Media Library source code on GitHub"
-                                >Source code</a
+                                ><svg
+                                    class="icon"
+                                    aria-hidden="true"
+                                    focusable="false"
+                                >
+                                    <use href="/icons.svg#github"></use>
+                                </svg>
+                                Source code</a
                             >
                         </div>
                     </article>
