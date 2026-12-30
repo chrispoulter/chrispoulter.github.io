@@ -8,6 +8,7 @@
         "build": "vite build",
         "preview": "vite preview",
         "format": "prettier --write .",
+        "format:check": "prettier --check .",
         "generate-favicons": "node scripts/generate-favicons.js"
     },
     "dependencies": {
