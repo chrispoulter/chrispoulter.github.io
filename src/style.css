@@ -3,10 +3,152 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-@theme {
-    --font-sans:
-        'Inter Variable', 'ui-sans-serif', 'system-ui', '-apple-system',
-        'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial', 'Noto Sans',
-        'sans-serif', 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
-        'Noto Color Emoji';
+@theme inline {
+    --font-sans: 'Inter Variable', sans-serif;
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+    --color-card: var(--card);
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-border: var(--border);
+    --color-ring: var(--ring);
+    --radius-lg: var(--radius);
+}
+
+:root {
+    color-scheme: light;
+    --background: oklch(1 0 0);
+    --foreground: oklch(0.145 0 0);
+    --card: oklch(1 0 0);
+    --primary: oklch(0.205 0 0);
+    --primary-foreground: oklch(0.985 0 0);
+    --secondary: oklch(0.97 0 0);
+    --secondary-foreground: oklch(0.205 0 0);
+    --muted: oklch(0.97 0 0);
+    --muted-foreground: oklch(0.556 0 0);
+    --accent: oklch(0.97 0 0);
+    --accent-foreground: oklch(0.205 0 0);
+    --border: oklch(0.922 0 0);
+    --ring: oklch(0.708 0 0);
+    --radius: 0.625rem;
+}
+
+.dark {
+    color-scheme: dark;
+    --background: oklch(0.145 0 0);
+    --foreground: oklch(0.985 0 0);
+    --card: oklch(0.205 0 0);
+    --primary: oklch(0.922 0 0);
+    --primary-foreground: oklch(0.205 0 0);
+    --secondary: oklch(0.269 0 0);
+    --secondary-foreground: oklch(0.985 0 0);
+    --muted: oklch(0.269 0 0);
+    --muted-foreground: oklch(0.708 0 0);
+    --accent: oklch(0.269 0 0);
+    --accent-foreground: oklch(0.985 0 0);
+    --border: oklch(1 0 0 / 10%);
+    --ring: oklch(0.556 0 0);
+}
+
+@layer base {
+    html {
+        @apply font-sans;
+    }
+
+    body {
+        @apply bg-background text-foreground antialiased;
+    }
+
+    :focus-visible {
+        @apply outline-ring outline-2 outline-offset-4;
+    }
+
+    dt {
+        @apply text-sm font-medium;
+    }
+
+    dd {
+        @apply text-muted-foreground mt-1 text-sm leading-relaxed;
+    }
+}
+
+@layer components {
+    .page-width {
+        @apply mx-auto w-full max-w-3xl px-5 sm:px-8;
+    }
+
+    .section {
+        @apply border-border scroll-mt-6 border-t py-8 sm:py-10;
+    }
+
+    .section-heading {
+        @apply mb-6 text-2xl font-semibold tracking-tight;
+    }
+
+    .button {
+        @apply inline-flex min-h-9 items-center justify-center rounded-md px-3.5 py-2 text-sm font-medium transition-colors;
+    }
+
+    .button-primary {
+        @apply bg-primary text-primary-foreground hover:bg-primary/90;
+    }
+
+    .button-outline {
+        @apply border-border bg-background hover:bg-accent hover:text-accent-foreground border;
+    }
+
+    .theme-select {
+        @apply border-border bg-background text-foreground min-h-9 cursor-pointer rounded-md border px-2 text-sm;
+    }
+
+    .skill {
+        @apply border-border bg-secondary text-secondary-foreground rounded-md border px-2.5 py-1 text-sm font-medium;
+    }
+
+    .experience {
+        @apply py-5 first:pt-0;
+    }
+
+    .experience-heading {
+        @apply flex flex-wrap items-baseline justify-between gap-x-5 gap-y-1;
+    }
+
+    .experience-heading h3,
+    .project h3 {
+        @apply text-base font-semibold;
+    }
+
+    .role {
+        @apply text-muted-foreground mt-1 text-sm;
+    }
+
+    .dates {
+        @apply text-muted-foreground shrink-0 text-sm tabular-nums;
+    }
+
+    .experience-details {
+        @apply text-muted-foreground mt-3 list-disc space-y-1.5 pl-5 text-sm leading-relaxed;
+    }
+
+    .project {
+        @apply border-border bg-card space-y-3 rounded-lg border p-5;
+    }
+
+    .project > p {
+        @apply text-muted-foreground text-sm leading-relaxed;
+    }
+
+    .project > .project-stack {
+        @apply text-muted-foreground text-xs font-medium;
+    }
+
+    .skip-link {
+        @apply focus:bg-background sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-10 focus:rounded-md focus:p-3;
+    }
 }

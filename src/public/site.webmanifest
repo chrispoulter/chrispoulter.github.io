@@ -1,11 +1,11 @@
 {
-    "name": "Chris Poulter - Web Developer",
+    "name": "Chris Poulter - Senior Full Stack Developer",
     "short_name": "Chris Poulter",
-    "description": "Web developer based in London with over 20 years of experience building commercial web applications and services.",
+    "description": "Senior full stack developer based in London, specialising in .NET, React and TypeScript.",
     "start_url": "/",
     "display": "standalone",
-    "background_color": "#111827",
-    "theme_color": "#111827",
+    "background_color": "#ffffff",
+    "theme_color": "#ffffff",
     "icons": [
         {
             "src": "/android-chrome-192x192.png",
