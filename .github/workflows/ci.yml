@@ -5,6 +5,11 @@ on:
         branches: ['main']
     push:
         branches: ['main']
+        paths-ignore:
+            - '**.md'
+            - '.vscode/**'
+            - '**/.gitignore'
+            - 'LICENSE'
     workflow_dispatch:
 
 permissions:
