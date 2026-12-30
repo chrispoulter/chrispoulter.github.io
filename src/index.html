@@ -15,7 +15,13 @@
         <link rel="canonical" href="https://www.chrispoulter.com/" />
 
         <link rel="icon" href="/favicon.ico" sizes="32x32" />
-        <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+        <link
+            rel="icon"
+            type="image/png"
+            sizes="96x96"
+            href="/favicon-96x96.png"
+        />
+        <link rel="icon" type="image/svg+xml" href="/icon.svg" sizes="any" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         <link rel="manifest" href="/site.webmanifest" />
         <meta name="apple-mobile-web-app-title" content="Chris Poulter" />
@@ -51,23 +57,60 @@
         <script type="application/ld+json">
             {
                 "@context": "https://schema.org",
-                "@type": "Person",
-                "name": "Chris Poulter",
-                "jobTitle": "Senior Full Stack Developer",
-                "url": "https://www.chrispoulter.com/",
-                "image": "https://www.chrispoulter.com/profile.jpg",
-                "address": {
-                    "@type": "PostalAddress",
-                    "addressLocality": "London",
-                    "addressCountry": "GB"
-                },
-                "alumniOf": {
-                    "@type": "CollegeOrUniversity",
-                    "name": "Kingston University"
-                },
-                "sameAs": [
-                    "https://www.linkedin.com/in/chrispoulter",
-                    "https://github.com/chrispoulter"
+                "@graph": [
+                    {
+                        "@type": "WebSite",
+                        "@id": "https://www.chrispoulter.com/#website",
+                        "url": "https://www.chrispoulter.com/",
+                        "name": "Chris Poulter",
+                        "inLanguage": "en-GB"
+                    },
+                    {
+                        "@type": "ProfilePage",
+                        "@id": "https://www.chrispoulter.com/#profile",
+                        "url": "https://www.chrispoulter.com/",
+                        "name": "Chris Poulter - Senior Full Stack Developer",
+                        "isPartOf": {
+                            "@id": "https://www.chrispoulter.com/#website"
+                        },
+                        "mainEntity": {
+                            "@id": "https://www.chrispoulter.com/#person"
+                        },
+                        "inLanguage": "en-GB"
+                    },
+                    {
+                        "@type": "Person",
+                        "@id": "https://www.chrispoulter.com/#person",
+                        "name": "Chris Poulter",
+                        "jobTitle": "Senior Full Stack Developer",
+                        "url": "https://www.chrispoulter.com/",
+                        "image": "https://www.chrispoulter.com/profile.jpg",
+                        "address": {
+                            "@type": "PostalAddress",
+                            "addressLocality": "London",
+                            "addressCountry": "GB"
+                        },
+                        "alumniOf": {
+                            "@type": "CollegeOrUniversity",
+                            "name": "Kingston University"
+                        },
+                        "sameAs": [
+                            "https://www.linkedin.com/in/chrispoulter",
+                            "https://github.com/chrispoulter"
+                        ],
+                        "description": "Senior full stack developer based in London, specialising in .NET, React and TypeScript.",
+                        "worksFor": {
+                            "@type": "Organization",
+                            "name": "Insightful Technology"
+                        },
+                        "knowsAbout": [
+                            "C#",
+                            ".NET",
+                            "SQL",
+                            "React",
+                            "TypeScript"
+                        ]
+                    }
                 ]
             }
         </script>
