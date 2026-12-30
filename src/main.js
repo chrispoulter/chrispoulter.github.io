@@ -1,37 +1,75 @@
-var themeToggleDarkIcon = document.getElementById('theme-toggle-dark-icon');
-var themeToggleLightIcon = document.getElementById('theme-toggle-light-icon');
+const themeMenu = document.getElementById('theme-menu');
+const themeOptions = document.querySelectorAll('[data-theme-option]');
+const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
 
-if (
-    localStorage.getItem('color-theme') === 'dark' ||
-    (!('color-theme' in localStorage) &&
-        window.matchMedia('(prefers-color-scheme: dark)').matches)
-) {
-    themeToggleLightIcon.classList.remove('hidden');
-} else {
-    themeToggleDarkIcon.classList.remove('hidden');
+let theme = 'system';
+
+try {
+    const saved = localStorage.getItem('color-theme');
+    if (saved === 'light' || saved === 'dark') {
+        theme = saved;
+    }
+} catch {}
+
+function applyTheme() {
+    const isDark =
+        theme === 'dark' || (theme === 'system' && systemTheme.matches);
+    document.documentElement.classList.toggle('dark', isDark);
+    document.documentElement.dataset.theme = theme;
+    document.querySelector('meta[name="theme-color"]').content = isDark
+        ? '#171717'
+        : '#ffffff';
+
+    for (const option of themeOptions) {
+        option.setAttribute(
+            'aria-pressed',
+            String(option.dataset.themeOption === theme)
+        );
+    }
+
+    if (themeMenu) {
+        const label = theme.charAt(0).toUpperCase() + theme.slice(1);
+        themeMenu
+            .querySelector('summary')
+            .setAttribute('aria-label', 'Colour theme: ' + label);
+    }
 }
 
-var themeToggleBtn = document.getElementById('theme-toggle');
+if (themeMenu) {
+    const trigger = themeMenu.querySelector('summary');
 
-themeToggleBtn.addEventListener('click', function () {
-    themeToggleDarkIcon.classList.toggle('hidden');
-    themeToggleLightIcon.classList.toggle('hidden');
+    for (const option of themeOptions) {
+        option.addEventListener('click', () => {
+            theme = option.dataset.themeOption;
 
-    if (localStorage.getItem('color-theme')) {
-        if (localStorage.getItem('color-theme') === 'light') {
-            document.documentElement.classList.add('dark');
-            localStorage.setItem('color-theme', 'dark');
-        } else {
-            document.documentElement.classList.remove('dark');
-            localStorage.setItem('color-theme', 'light');
-        }
-    } else {
-        if (document.documentElement.classList.contains('dark')) {
-            document.documentElement.classList.remove('dark');
-            localStorage.setItem('color-theme', 'light');
-        } else {
-            document.documentElement.classList.add('dark');
-            localStorage.setItem('color-theme', 'dark');
-        }
+            try {
+                if (theme === 'system') {
+                    localStorage.removeItem('color-theme');
+                } else {
+                    localStorage.setItem('color-theme', theme);
+                }
+            } catch {}
+
+            applyTheme();
+            themeMenu.open = false;
+            trigger.focus();
+        });
     }
-});
+
+    document.addEventListener('click', (event) => {
+        if (themeMenu.open && !themeMenu.contains(event.target)) {
+            themeMenu.open = false;
+        }
+    });
+
+    themeMenu.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && themeMenu.open) {
+            event.preventDefault();
+            themeMenu.open = false;
+            trigger.focus();
+        }
+    });
+}
+
+systemTheme.addEventListener('change', applyTheme);
+applyTheme();
